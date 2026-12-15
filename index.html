@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 <style>
 #start{position:absolute;inset:0;z-index:999;background:#fff;color:#000;display:flex;flex-direction:column;padding:72px 20px 28px;gap:16px}
-#start h1{font:700 30px/1.05 AdihausDIN,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0}
+#start .a2hs{background:#f3f3f3;padding:14px 16px;font-size:15px;line-height:1.45}#start .a2hs ol{margin:8px 0 0;padding-left:20px}#start .a2hs li{margin:2px 0}#start{overflow-y:auto}#start h1{font:700 30px/1.05 AdihausDIN,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin:0}
 #start p{margin:0 0 4px;font-size:16px;color:#444}
 #start .opts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 #start button{all:unset;cursor:pointer;box-sizing:border-box;height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;background:#000;color:#fff;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.04em}#start button::after{content:'→';font-size:20px}
@@ -506,7 +506,7 @@ const VER=(()=>{ const p=(location.hash||'').slice(1).toLowerCase().split(/[-_]/
 window.addEventListener('hashchange',()=>location.reload());
 (()=>{ const p=(location.hash||'').slice(1).toLowerCase().split(/[-_]/); if(p.includes('men')||p.includes('women')) return;
  const el=document.createElement('div'); el.id='start';
- el.innerHTML='<h1>Welcome to the test</h1><p>Which experience do you prefer for this test?</p><div class="opts"><button data-start="women">Women</button><button data-start="men">Men</button></div>';
+ const sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;const ua=navigator.userAgent||'';const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);const steps=ios?'<li>Open this page in <b>Safari</b></li><li>Tap the <b>Share</b> button</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b></li><li>Open <b>Homefeed</b> from your home screen</li>':'<li>Open this page in <b>Chrome</b></li><li>Tap the <b>⋮</b> menu</li><li>Tap <b>Add to Home screen</b>, then <b>Add</b></li><li>Open <b>Homefeed</b> from your home screen</li>';const tip=sa?'':'<div class="a2hs"><b>For the best experience, open the prototype full screen:</b><ol>'+steps+'</ol></div>';el.innerHTML='<h1>Welcome to the test</h1>'+tip+'<p>Which experience do you prefer for this test?</p><div class="opts"><button data-start="women">Women</button><button data-start="men">Men</button></div>';
  el.addEventListener('click',e=>{ const b=e.target.closest('[data-start]'); if(!b) return; e.stopPropagation(); const m=p.find(x=>x==='us'||x==='uk'); location.hash=b.dataset.start+(m?'-'+m:''); });
  const put=()=>document.getElementById('phone').appendChild(el); document.getElementById('phone')?put():document.addEventListener('DOMContentLoaded',put); })();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
